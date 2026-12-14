@@ -1,3 +1,4 @@
+
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -6,6 +7,7 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
 dotenv.config({ path: path.join(__dirname, '.env') });
 dotenv.config();
 
@@ -24,11 +26,28 @@ import aiRoutes from './routes/aiRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// CORS Configuration
+const allowedOrigins = [
+  'https://study-mate-indol-three.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:5174'
+];
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS blocked for origin: ${origin}`));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
+
 // Middlewares
-app.use(cors({
-  origin: '*',
-  credentials: true
-}));
+app.use(cors(corsOptions));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
@@ -61,11 +80,14 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log(`\n======================================================`);
+      console.log('\n======================================================');
       console.log(`🚀 StudyMate Backend API Server is running on port ${PORT}`);
       console.log(`📡 Health Check: http://localhost:${PORT}/api/health`);
-      console.log(`🤖 AI Gemini Status: ${process.env.GEMINI_API_KEY ? 'Active (API Key loaded)' : 'Ready (Awaiting API Key in .env or Settings)'}`);
-      console.log(`======================================================\n`);
+      console.log(`🤖 AI Gemini Status: ${process.env.GEMINI_API_KEY
+          ? 'Active (API Key loaded)'
+          : 'Ready (Awaiting API Key in .env or Settings)'
+        }`);
+      console.log('======================================================\n');
     });
   } catch (error) {
     console.error('Failed to initialize server:', error);
