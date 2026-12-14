@@ -8,6 +8,10 @@
 [![Authentication](https://img.shields.io/badge/Security-JWT_%2B_Bcrypt-red.svg)](#security--data-privacy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+## 🌐 Live Demo
+
+**Try StudyMate:** [https://study-mate-indol-three.vercel.app/](https://study-mate-indol-three.vercel.app/)
+
 > **StudyMate** is an intelligent, full-stack student productivity and academic workflow application. Built on the modern MERN stack with native cloud **MongoDB Atlas** persistence and powered by **Google Gemini AI**, StudyMate helps university and college students master course syllabi, manage deadline-driven assignments, track Pomodoro focus intervals, and receive 24/7 personalized academic tutoring.
 
 ---
