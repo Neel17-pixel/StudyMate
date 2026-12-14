@@ -1,4 +1,4 @@
-const API_BASE = '/api';
+const API_BASE = `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api`;
 
 const getHeaders = () => {
   const token = sessionStorage.getItem('studymate_token') || localStorage.getItem('studymate_token');
@@ -28,7 +28,7 @@ const handleResponse = async (res) => {
 
 export const api = {
   // Auth
-  login: (credentials) => 
+  login: (credentials) =>
     fetch(`${API_BASE}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
